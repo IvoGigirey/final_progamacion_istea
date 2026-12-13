@@ -1,1 +1,9 @@
-[]
+[
+    {
+        "id": 1,
+        "titulo": "Computadora no inicia",
+        "descripcion": "La PC no enciende.",
+        "prioridad": "alta",
+        "estado": "abierto"
+    }
+]
