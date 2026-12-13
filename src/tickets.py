@@ -5,6 +5,8 @@ from datetime import datetime
 
 from src.almacenamiento import cargar_tickets, guardar_tickets
 
+import logging
+
 
 ESTADOS_VALIDOS = ["abierto", "en_curso", "resuelto"]
 PRIORIDADES_VALIDAS = ["alta", "media", "baja"]
@@ -84,6 +86,7 @@ def crear_ticket(titulo, descripcion, prioridad):
 
     tickets.append(nuevo_ticket)
     guardar_tickets(tickets)
+    logging.info("Se creó el ticket ID: %s", nuevo_ticket["id"])
 
     return nuevo_ticket
 
@@ -150,6 +153,7 @@ def modificar_ticket(ticket_id, titulo, descripcion, prioridad):
             ticket["prioridad"] = prioridad
 
             guardar_tickets(tickets)
+            logging.info("Se modificó el ticket ID: %s", ticket_id)
             return ticket
 
     raise ValueError("No se encontró el ticket solicitado.")
@@ -179,6 +183,11 @@ def cambiar_estado_ticket(ticket_id, nuevo_estado):
         if ticket["id"] == ticket_id:
             ticket["estado"] = nuevo_estado
             guardar_tickets(tickets)
+            logging.info(
+                "Se cambió el estado del ticket ID: %s a %s",
+                ticket_id,
+                nuevo_estado
+            )
             return ticket
 
     raise ValueError("No se encontró el ticket solicitado.")
@@ -203,6 +212,7 @@ def eliminar_ticket(ticket_id):
             ticket_eliminado = ticket
             tickets.remove(ticket)
             guardar_tickets(tickets)
+            logging.info("Se eliminó el ticket ID: %s", ticket_id)
             return ticket_eliminado
 
     raise ValueError("No se encontró el ticket solicitado.")

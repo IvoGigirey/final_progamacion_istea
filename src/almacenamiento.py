@@ -5,12 +5,20 @@ import json
 import logging
 import os
 
+# Directorio principal del proyecto.
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-RUTA_ARCHIVO = os.path.join("data", "tickets.json")
+# Rutas de almacenamiento.
+RUTA_ARCHIVO = os.path.join(BASE_DIR, "data", "tickets.json")
+RUTA_LOG = os.path.join(BASE_DIR, "logs", "helpdesk.log")
 
+# Crear la carpeta de registros si no existe.
+os.makedirs(os.path.dirname(RUTA_LOG), exist_ok=True)
+
+# Configurar el registro de eventos.
 logging.basicConfig(
-    filename="logs/helpdesk.log",
-    level=logging.ERROR,
+    filename=RUTA_LOG,
+    level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
     encoding="utf-8"
 )
