@@ -1,9 +1,10 @@
 [
     {
         "id": 1,
-        "titulo": "Computadora no inicia",
-        "descripcion": "La PC no enciende.",
+        "titulo": "No prende mi PC",
+        "descripcion": "no enciende mipc",
         "prioridad": "alta",
-        "estado": "abierto"
+        "estado": "abierto",
+        "fecha_creacion": "2026-12-13 20:02:46"
     }
 ]

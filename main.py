@@ -329,10 +329,20 @@ def ejecutar_programa():
 
         except (OSError, ValueError) as error:
             console.print(f"\n[red]Error del sistema: {error}[/red]")
+            
+        except Exception:
+            console.print(
+                "\n[red]Se produjo un error inesperado. "
+                "Consulte el archivo de registros.[/red]"
+            )
 
         if opcion != "8":
             Prompt.ask("\nPresione ENTER para continuar", default="")
+            
 
 
 if __name__ == "__main__":
+    print("Directorio actual:", __import__("os").getcwd())
+    print("Tickets encontrados:", listar_tickets())
+
     ejecutar_programa()

@@ -9,6 +9,29 @@ from src.almacenamiento import cargar_tickets, guardar_tickets
 ESTADOS_VALIDOS = ["abierto", "en_curso", "resuelto"]
 PRIORIDADES_VALIDAS = ["alta", "media", "baja"]
 
+def validar_datos(titulo, descripcion, prioridad):
+    """Valida los datos ingresados para crear o modificar un ticket.
+
+    Args:
+        titulo (str): Título del incidente.
+        descripcion (str): Descripción del incidente.
+        prioridad (str): Prioridad seleccionada.
+
+    Raises:
+        ValueError: Cuando algún dato no cumple las condiciones.
+    """
+    if not isinstance(titulo, str) or not titulo.strip():
+        raise ValueError("El título debe ser un texto no vacío.")
+
+    if not isinstance(descripcion, str) or not descripcion.strip():
+        raise ValueError("La descripción debe ser un texto no vacío.")
+
+    if not isinstance(prioridad, str):
+        raise ValueError("La prioridad debe ser un texto válido.")
+
+    if prioridad.lower() not in PRIORIDADES_VALIDAS:
+        raise ValueError("La prioridad seleccionada no es válida.")
+
 
 def generar_id(tickets):
     """Genera un identificador único para un nuevo ticket.
@@ -42,6 +65,7 @@ def crear_ticket(titulo, descripcion, prioridad):
     if not descripcion.strip():
         raise ValueError("La descripción no puede estar vacía.")
 
+    validar_datos(titulo, descripcion, prioridad)
     prioridad = prioridad.lower()
 
     if prioridad not in PRIORIDADES_VALIDAS:
@@ -182,3 +206,5 @@ def eliminar_ticket(ticket_id):
             return ticket_eliminado
 
     raise ValueError("No se encontró el ticket solicitado.")
+
+

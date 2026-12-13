@@ -2,10 +2,18 @@
 """Funciones para almacenar y recuperar tickets en formato JSON."""
 
 import json
+import logging
 import os
 
 
 RUTA_ARCHIVO = os.path.join("data", "tickets.json")
+
+logging.basicConfig(
+    filename="logs/helpdesk.log",
+    level=logging.ERROR,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)
 
 
 def cargar_tickets():
@@ -26,8 +34,13 @@ def cargar_tickets():
     except FileNotFoundError:
         return []
 
-    except json.JSONDecodeError:
-        raise ValueError("El archivo JSON tiene un formato incorrecto.")
+    except json.JSONDecodeError as error:
+        logging.error("Error al leer el archivo JSON: %s", error)
+        raise ValueError("El archivo JSON tiene un formato incorrecto.") from error
+
+    except OSError as error:
+        logging.error("Error de lectura: %s", error)
+        raise
 
 
 def guardar_tickets(tickets):
@@ -36,7 +49,12 @@ def guardar_tickets(tickets):
     Args:
         tickets (list): Lista de tickets que se desea guardar.
     """
-    os.makedirs(os.path.dirname(RUTA_ARCHIVO), exist_ok=True)
+    try:
+        os.makedirs(os.path.dirname(RUTA_ARCHIVO), exist_ok=True)
 
-    with open(RUTA_ARCHIVO, "w", encoding="utf-8") as archivo:
-        json.dump(tickets, archivo, indent=4, ensure_ascii=False)
+        with open(RUTA_ARCHIVO, "w", encoding="utf-8") as archivo:
+            json.dump(tickets, archivo, indent=4, ensure_ascii=False)
+
+    except OSError as error:
+        logging.error("Error al guardar tickets: %s", error)
+        raise
