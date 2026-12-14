@@ -1,0 +1,34 @@
+
+body {
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.table-responsive {
+    border-radius: 8px;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.btn {
+    border-radius: 7px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+}
+
+footer {
+    margin-top: auto;
+}

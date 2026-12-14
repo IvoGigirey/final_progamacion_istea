@@ -1,111 +1,162 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle del ticket</title>
+{% extends "base.html" %}
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-</head>
-<body>
+{% block titulo %}Detalle del ticket - Helpdesk{% endblock %}
 
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/">Helpdesk - Soporte Técnico</a>
-        </div>
-    </nav>
+{% block contenido %}
 
-    <main class="container mt-5">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-        <h1 class="mb-4">Detalle del ticket #{{ ticket.id }}</h1>
-
-        <div class="card">
-            <div class="card-body">
-
-                <h3>{{ ticket.titulo }}</h3>
-
-                <hr>
-
-                <p>
-                    <strong>Descripción:</strong><br>
-                    {{ ticket.descripcion }}
-                </p>
-
-                <p>
-                    <strong>Prioridad:</strong>
-                    {{ ticket.prioridad }}
-                </p>
-                
-                <hr>
-
-                    <h5 class="mb-3">Cambiar estado del ticket</h5>
-
-                        <form action="/estado/{{ ticket.id }}" method="POST">
-
-            <div class="mb-3">
-                <label class="form-label">Nuevo estado</label>
-
-                <select name="estado" class="form-select" required>
-
-                <option value="abierto"
-                    {% if ticket.estado == "abierto" %}selected{% endif %}>
-                    Abierto
-                 </option>
-
-                <option value="en_curso"
-                    {% if ticket.estado == "en_curso" %}selected{% endif %}>
-                    En curso
-                </option>
-
-                <option value="resuelto"
-                    {% if ticket.estado == "resuelto" %}selected{% endif %}>
-                    Resuelto
-            </option>
-
-        </select>
+    <div>
+        <h1 class="fw-bold mb-1">Detalle del ticket #{{ ticket.id }}</h1>
+        <p class="text-secondary mb-0">
+            Información completa de la solicitud.
+        </p>
     </div>
 
-    <button type="submit" class="btn btn-success">
-        Actualizar estado
-    </button>
+    <a href="/tickets" class="btn btn-outline-secondary">
+        Volver
+    </a>
 
-</form>
+</div>
 
-                <p>
-                    <strong>Estado:</strong>
-                    {{ ticket.estado }}
-                </p>
+<div class="card shadow-sm mb-4">
 
-                <p>
-                    <strong>Fecha de creación:</strong>
-                    {{ ticket.get("fecha_creacion", "Sin fecha") }}
-                </p>
+    <div class="card-body p-4">
 
-                <a href="/tickets" class="btn btn-secondary">
-                    Volver al listado
-                </a>
-                
-                <a href="/modificar/{{ ticket.id }}" class="btn btn-warning">
-                     Modificar ticket
-                </a>
-                <form
-    action="/eliminar/{{ ticket.id }}"
-    method="POST"
-    class="d-inline"
-    onsubmit="return confirm('¿Estás seguro de que deseas eliminar este ticket?');"
->
-    <button type="submit" class="btn btn-danger">
-        Eliminar ticket
-    </button>
-</form>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+
+            <div>
+                <h3 class="fw-bold">{{ ticket.titulo }}</h3>
+                <span class="text-secondary">
+                    Ticket #{{ ticket.id }}
+                </span>
             </div>
+
+            <div>
+                {% if ticket.estado == "abierto" %}
+                    <span class="badge bg-primary fs-6">Abierto</span>
+                {% elif ticket.estado == "en_curso" %}
+                    <span class="badge bg-warning text-dark fs-6">En curso</span>
+                {% else %}
+                    <span class="badge bg-success fs-6">Resuelto</span>
+                {% endif %}
+            </div>
+
         </div>
 
-    </main>
+        <hr>
 
-</body>
-</html>
+        <h5 class="fw-bold">Descripción del incidente</h5>
+
+        <p class="text-secondary">
+            {{ ticket.descripcion }}
+        </p>
+
+        <div class="row mt-4">
+
+            <div class="col-md-6 mb-3">
+                <strong>Prioridad</strong>
+                <p>
+                    {% if ticket.prioridad == "alta" %}
+                        <span class="badge bg-danger">Alta</span>
+                    {% elif ticket.prioridad == "media" %}
+                        <span class="badge bg-warning text-dark">Media</span>
+                    {% else %}
+                        <span class="badge bg-success">Baja</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Fecha de creación</strong>
+                <p class="text-secondary">
+                    {{ ticket.get("fecha_creacion", "Sin fecha") }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">Actualizar estado</h5>
+
+        <form action="/estado/{{ ticket.id }}" method="POST">
+
+            <div class="row align-items-end">
+
+                <div class="col-md-8 mb-3">
+
+                    <label class="form-label">
+                        Seleccionar nuevo estado
+                    </label>
+
+                    <select name="estado" class="form-select" required>
+
+                        <option value="abierto"
+                            {% if ticket.estado == "abierto" %}selected{% endif %}>
+                            Abierto
+                        </option>
+
+                        <option value="en_curso"
+                            {% if ticket.estado == "en_curso" %}selected{% endif %}>
+                            En curso
+                        </option>
+
+                        <option value="resuelto"
+                            {% if ticket.estado == "resuelto" %}selected{% endif %}>
+                            Resuelto
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Actualizar estado
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+
+    <a
+        href="/modificar/{{ ticket.id }}"
+        class="btn btn-warning"
+    >
+        Modificar ticket
+    </a>
+
+    <form
+        action="/eliminar/{{ ticket.id }}"
+        method="POST"
+        onsubmit="return confirm('¿Estás seguro de que deseas eliminar este ticket?');"
+    >
+        <button type="submit" class="btn btn-danger">
+            Eliminar ticket
+        </button>
+    </form>
+
+    <a href="/tickets" class="btn btn-secondary">
+        Volver al listado
+    </a>
+
+</div>
+
+{% endblock %}

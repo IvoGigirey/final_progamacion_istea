@@ -11,6 +11,8 @@ from src.tickets import (
     eliminar_ticket
 )
 
+from src.reportes import obtener_estadisticas
+
 app = Flask(__name__)
 
 
@@ -18,6 +20,19 @@ app = Flask(__name__)
 def inicio():
     """Muestra la página principal."""
     return render_template("index.html")
+
+
+@app.route("/estadisticas")
+def mostrar_estadisticas():
+    """Muestra las estadísticas de los tickets."""
+
+    tickets = listar_tickets()
+    estadisticas = obtener_estadisticas(tickets)
+
+    return render_template(
+        "estadisticas.html",
+        estadisticas=estadisticas
+    )
 
 
 @app.route("/eliminar/<int:ticket_id>", methods=["POST"])

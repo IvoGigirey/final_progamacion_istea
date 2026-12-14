@@ -6,5 +6,21 @@
         "prioridad": "media",
         "estado": "abierto",
         "fecha_creacion": "2026-12-13 20:13:50"
+    },
+    {
+        "id": 3,
+        "titulo": "No tengo internet en mi notebook",
+        "descripcion": "test",
+        "prioridad": "alta",
+        "estado": "resuelto",
+        "fecha_creacion": "2026-12-14 09:50:57"
+    },
+    {
+        "id": 4,
+        "titulo": "Falta cartucho impresora",
+        "descripcion": "aatest",
+        "prioridad": "baja",
+        "estado": "abierto",
+        "fecha_creacion": "2026-12-14 09:56:55"
     }
 ]
