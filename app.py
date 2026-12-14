@@ -2,7 +2,12 @@
 """Aplicación web para gestionar tickets de soporte técnico."""
 
 from flask import Flask, render_template, request, redirect
-from src.tickets import listar_tickets, crear_ticket, buscar_ticket_por_id, modificar_ticket, cambiar_estado_ticket, eliminar_ticket
+from src.tickets import (
+    listar_tickets,
+    crear_ticket,
+    buscar_ticket_por_id,
+    modificar_ticket
+)
 
 app = Flask(__name__)
 
@@ -21,6 +26,39 @@ def detalle_ticket(ticket_id):
         return "Ticket no encontrado", 404
 
     return render_template("detalle_ticket.html", ticket=ticket)
+
+
+@app.route("/modificar/<int:ticket_id>", methods=["GET", "POST"])
+def editar_ticket(ticket_id):
+    """Permite modificar los datos de un ticket."""
+
+    ticket = buscar_ticket_por_id(ticket_id)
+
+    if ticket is None:
+        return "Ticket no encontrado", 404
+
+    if request.method == "POST":
+        titulo = request.form.get("titulo", "")
+        descripcion = request.form.get("descripcion", "")
+        prioridad = request.form.get("prioridad", "")
+
+        try:
+            modificar_ticket(
+                ticket_id,
+                titulo,
+                descripcion,
+                prioridad
+            )
+            return redirect(f"/ticket/{ticket_id}")
+
+        except ValueError as error:
+            return render_template(
+                "modificar_ticket.html",
+                ticket=ticket,
+                error=str(error)
+            )
+
+    return render_template("modificar_ticket.html", ticket=ticket)
 
 
 @app.route("/tickets")
