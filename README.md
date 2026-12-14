@@ -212,5 +212,5 @@ Las sugerencias obtenidas fueron revisadas, adaptadas e implementadas durante el
 
 ## Autor
 
-Proyecto desarrollado como trabajo final de Programación – ISTEA.
+Proyecto desarrollado por Ivo Gigirey como trabajo final de Programación – ISTEA.
 
