@@ -3,10 +3,12 @@
 
 from flask import Flask, render_template, request, redirect
 from src.tickets import (
+    cambiar_estado_ticket,
     listar_tickets,
     crear_ticket,
     buscar_ticket_por_id,
-    modificar_ticket
+    modificar_ticket,
+    eliminar_ticket
 )
 
 app = Flask(__name__)
@@ -16,6 +18,18 @@ app = Flask(__name__)
 def inicio():
     """Muestra la página principal."""
     return render_template("index.html")
+
+
+@app.route("/eliminar/<int:ticket_id>", methods=["POST"])
+def borrar_ticket(ticket_id):
+    """Elimina un ticket del sistema."""
+
+    try:
+        eliminar_ticket(ticket_id)
+        return redirect("/tickets")
+
+    except ValueError as error:
+        return str(error), 404
 
 @app.route("/ticket/<int:ticket_id>")
 def detalle_ticket(ticket_id):
@@ -60,6 +74,19 @@ def editar_ticket(ticket_id):
 
     return render_template("modificar_ticket.html", ticket=ticket)
 
+
+@app.route("/estado/<int:ticket_id>", methods=["POST"])
+def actualizar_estado(ticket_id):
+    """Actualiza el estado de un ticket."""
+
+    nuevo_estado = request.form.get("estado", "")
+
+    try:
+        cambiar_estado_ticket(ticket_id, nuevo_estado)
+        return redirect(f"/ticket/{ticket_id}")
+
+    except ValueError as error:
+        return str(error), 400
 
 @app.route("/tickets")
 def mostrar_tickets():
