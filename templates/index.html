@@ -1,73 +1,60 @@
-
-{% extends "base.html" %}
-
-{% block titulo %}Inicio - Helpdesk{% endblock %}
-
-{% block contenido %}
+{% extends "base.html" %} {% block titulo %}Inicio - Helpdesk{% endblock %} {%
+block contenido %}
 
 <div class="card shadow-sm border-0 mb-4">
-    <div class="card-body p-5">
+  <div class="card-body p-5">
+    <span class="badge bg-primary mb-3">Sistema de soporte técnico</span>
 
-        <span class="badge bg-primary mb-3">Sistema de soporte técnico</span>
+    <h1 class="display-5 fw-bold mb-3">Bienvenido a Helpdesk</h1>
 
-        <h1 class="display-5 fw-bold mb-3">
-            Bienvenido a Helpdesk
-        </h1>
+    <p class="lead text-secondary mb-4">
+      Plataforma para administrar incidentes y solicitudes de soporte técnico de
+      manera sencilla y organizada.
+    </p>
 
-        <p class="lead text-secondary mb-4">
-            Plataforma para administrar incidentes y solicitudes
-            de soporte técnico de manera sencilla y organizada.
-        </p>
+    <a href="/tickets" class="btn btn-primary btn-lg me-2">
+      <i class="bi bi-list-task"></i>
+      Ver tickets
+    </a>
 
-        <a href="/tickets" class="btn btn-primary btn-lg me-2">
-            <i class="bi bi-list-task"></i>
-            Ver tickets
-        </a>
-
-        <a href="/crear" class="btn btn-success btn-lg">
-            Crear ticket
-        </a>
-
-    </div>
+    <a href="/crear" class="btn btn-success btn-lg"> Crear ticket </a>
+  </div>
 </div>
 
 <div class="row g-4">
-
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="fw-bold">Gestión de tickets</h5>
-                <p class="text-secondary mb-0">
-                    Crear, consultar, modificar y eliminar solicitudes
-                    de soporte técnico.
-                </p>
-            </div>
-        </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Gestión de tickets</h5>
+        <p class="text-secondary mb-0">
+          Crear, consultar, modificar y eliminar solicitudes de soporte técnico.
+        </p>
+      </div>
     </div>
+  </div>
 
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="fw-bold">Seguimiento</h5>
-                <p class="text-secondary mb-0">
-                    Consultar y actualizar el estado de cada incidente.
-                </p>
-            </div>
-        </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Seguimiento</h5>
+        <p class="text-secondary mb-0">
+          Consultar y actualizar el estado de cada incidente.
+        </p>
+      </div>
     </div>
+  </div>
 
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="fw-bold">Almacenamiento</h5>
-                <p class="text-secondary mb-0">
-                    Los registros se almacenan en archivos JSON
-                    y se mantienen disponibles para ambas interfaces.
-                </p>
-            </div>
-        </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold">Almacenamiento</h5>
+        <p class="text-secondary mb-0">
+          Los registros se almacenan en archivos JSON y se mantienen disponibles
+          para ambas interfaces.
+        </p>
+      </div>
     </div>
-
+  </div>
 </div>
 
 {% endblock %}

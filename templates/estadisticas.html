@@ -1,183 +1,153 @@
-
-{% extends "base.html" %}
-
-{% block titulo %}Estadísticas - Helpdesk{% endblock %}
-
-{% block contenido %}
+{% extends "base.html" %} {% block titulo %}Estadísticas - Helpdesk{% endblock
+%} {% block contenido %}
 
 <div class="mb-4">
-    <h1 class="fw-bold">Panel de estadísticas</h1>
-    <p class="text-secondary">
-        Resumen general de los tickets registrados en el sistema.
-    </p>
+  <h1 class="fw-bold">Panel de estadísticas</h1>
+  <p class="text-secondary">
+    Resumen general de los tickets registrados en el sistema.
+  </p>
 </div>
 
 <div class="row g-4 mb-4">
-
-    <div class="col-md-3">
-        <div class="card shadow-sm border-start border-primary border-4 h-100">
-            <div class="card-body">
-                <p class="text-secondary mb-2">Total de tickets</p>
-                <h2 class="fw-bold text-primary">
-                    {{ estadisticas.total }}
-                </h2>
-                <small class="text-muted">Registros totales</small>
-            </div>
-        </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-start border-primary border-4 h-100">
+      <div class="card-body">
+        <p class="text-secondary mb-2">Total de tickets</p>
+        <h2 class="fw-bold text-primary">{{ estadisticas.total }}</h2>
+        <small class="text-muted">Registros totales</small>
+      </div>
     </div>
+  </div>
 
-    <div class="col-md-3">
-        <div class="card shadow-sm border-start border-info border-4 h-100">
-            <div class="card-body">
-                <p class="text-secondary mb-2">Abiertos</p>
-                <h2 class="fw-bold text-info">
-                    {{ estadisticas.abiertos }}
-                </h2>
-                <small class="text-muted">Pendientes de atención</small>
-            </div>
-        </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-start border-info border-4 h-100">
+      <div class="card-body">
+        <p class="text-secondary mb-2">Abiertos</p>
+        <h2 class="fw-bold text-info">{{ estadisticas.abiertos }}</h2>
+        <small class="text-muted">Pendientes de atención</small>
+      </div>
     </div>
+  </div>
 
-    <div class="col-md-3">
-        <div class="card shadow-sm border-start border-warning border-4 h-100">
-            <div class="card-body">
-                <p class="text-secondary mb-2">En curso</p>
-                <h2 class="fw-bold text-warning">
-                    {{ estadisticas.en_curso }}
-                </h2>
-                <small class="text-muted">En proceso de resolución</small>
-            </div>
-        </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-start border-warning border-4 h-100">
+      <div class="card-body">
+        <p class="text-secondary mb-2">En curso</p>
+        <h2 class="fw-bold text-warning">{{ estadisticas.en_curso }}</h2>
+        <small class="text-muted">En proceso de resolución</small>
+      </div>
     </div>
+  </div>
 
-    <div class="col-md-3">
-        <div class="card shadow-sm border-start border-success border-4 h-100">
-            <div class="card-body">
-                <p class="text-secondary mb-2">Resueltos</p>
-                <h2 class="fw-bold text-success">
-                    {{ estadisticas.resueltos }}
-                </h2>
-                <small class="text-muted">Incidentes solucionados</small>
-            </div>
-        </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-start border-success border-4 h-100">
+      <div class="card-body">
+        <p class="text-secondary mb-2">Resueltos</p>
+        <h2 class="fw-bold text-success">{{ estadisticas.resueltos }}</h2>
+        <small class="text-muted">Incidentes solucionados</small>
+      </div>
     </div>
-
+  </div>
 </div>
 
 <div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Distribución de tickets por estado</h5>
 
-    <div class="col-lg-8">
-
-        <div class="card shadow-sm h-100">
-
-            <div class="card-body p-4">
-
-                <h5 class="fw-bold mb-4">
-                    Distribución de tickets por estado
-                </h5>
-
-                <div style="max-width: 550px; margin: auto;">
-                    <canvas
-                        id="graficoTickets"
-                        data-abiertos="{{ estadisticas.abiertos }}"
-                        data-en-curso="{{ estadisticas.en_curso }}"
-                        data-resueltos="{{ estadisticas.resueltos }}"
-                    ></canvas>
-                </div>
-
-            </div>
-
+        <div style="max-width: 550px; margin: auto">
+          <canvas
+            id="graficoTickets"
+            data-abiertos="{{ estadisticas.abiertos }}"
+            data-en-curso="{{ estadisticas.en_curso }}"
+            data-resueltos="{{ estadisticas.resueltos }}"
+          ></canvas>
         </div>
-
+      </div>
     </div>
+  </div>
 
-    <div class="col-lg-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-4">Resumen</h5>
 
-        <div class="card shadow-sm h-100">
+        <p class="text-secondary">
+          Los datos se obtienen directamente del archivo de almacenamiento del
+          sistema.
+        </p>
 
-            <div class="card-body p-4">
+        <hr />
 
-                <h5 class="fw-bold mb-4">Resumen</h5>
+        <p>
+          <strong>Total:</strong>
+          {{ estadisticas.total }}
+        </p>
 
-                <p class="text-secondary">
-                    Los datos se obtienen directamente del archivo
-                    de almacenamiento del sistema.
-                </p>
+        <p>
+          <strong>Abiertos:</strong>
+          {{ estadisticas.abiertos }}
+        </p>
 
-                <hr>
+        <p>
+          <strong>En curso:</strong>
+          {{ estadisticas.en_curso }}
+        </p>
 
-                <p>
-                    <strong>Total:</strong>
-                    {{ estadisticas.total }}
-                </p>
-
-                <p>
-                    <strong>Abiertos:</strong>
-                    {{ estadisticas.abiertos }}
-                </p>
-
-                <p>
-                    <strong>En curso:</strong>
-                    {{ estadisticas.en_curso }}
-                </p>
-
-                <p class="mb-0">
-                    <strong>Resueltos:</strong>
-                    {{ estadisticas.resueltos }}
-                </p>
-
-            </div>
-
-        </div>
-
+        <p class="mb-0">
+          <strong>Resueltos:</strong>
+          {{ estadisticas.resueltos }}
+        </p>
+      </div>
     </div>
-
+  </div>
 </div>
 
 <div class="mt-4">
-    <a href="/tickets" class="btn btn-outline-primary">
-        Volver al listado de tickets
-    </a>
+  <a href="/tickets" class="btn btn-outline-primary">
+    Volver al listado de tickets
+  </a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    const contexto = document.getElementById("graficoTickets");
+  const contexto = document.getElementById("graficoTickets");
 
-    new Chart(contexto, {
-        type: "doughnut",
+  new Chart(contexto, {
+      type: "doughnut",
 
-        data: {
-            labels: ["Abiertos", "En curso", "Resueltos"],
+      data: {
+          labels: ["Abiertos", "En curso", "Resueltos"],
 
-            datasets: [{
-                data: [
-                    {{ estadisticas.abiertos }},
-                    {{ estadisticas.en_curso }},
-                    {{ estadisticas.resueltos }}
-                ],
+          datasets: [{
+              data: [
+                  {{ estadisticas.abiertos }},
+                  {{ estadisticas.en_curso }},
+                  {{ estadisticas.resueltos }}
+              ],
 
-                backgroundColor: [
-                    "#0dcaf0",
-                    "#ffc107",
-                    "#198754"
-                ],
+              backgroundColor: [
+                  "#0dcaf0",
+                  "#ffc107",
+                  "#198754"
+              ],
 
-                borderWidth: 2
-            }]
-        },
+              borderWidth: 2
+          }]
+      },
 
-        options: {
-            responsive: true,
+      options: {
+          responsive: true,
 
-            plugins: {
-                legend: {
-                    position: "bottom"
-                }
-            }
-        }
-    });
+          plugins: {
+              legend: {
+                  position: "bottom"
+              }
+          }
+      }
+  });
 </script>
 
 {% endblock %}

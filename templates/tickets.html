@@ -1,117 +1,91 @@
+{% extends "base.html" %} {% block titulo %}Tickets - Helpdesk{% endblock %} {%
+block contenido %}
 
-{% extends "base.html" %}
+<div
+  class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3"
+>
+  <div>
+    <h1 class="fw-bold mb-1">Listado de tickets</h1>
+    <p class="text-secondary mb-0">Administración de incidentes registrados.</p>
+  </div>
 
-{% block titulo %}Tickets - Helpdesk{% endblock %}
-
-{% block contenido %}
-
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-
-    <div>
-        <h1 class="fw-bold mb-1">Listado de tickets</h1>
-        <p class="text-secondary mb-0">
-            Administración de incidentes registrados.
-        </p>
-    </div>
-
-    <a href="/crear" class="btn btn-success">
-        + Crear ticket
-    </a>
-
+  <a href="/crear" class="btn btn-success"> + Crear ticket </a>
 </div>
 
 <div class="card shadow-sm">
-    <div class="card-body">
+  <div class="card-body">
+    {% if tickets %}
 
-        {% if tickets %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Fecha de creación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
 
-        <div class="table-responsive">
+        <tbody>
+          {% for ticket in tickets %}
 
-            <table class="table table-hover align-middle">
+          <tr>
+            <td class="fw-bold">#{{ ticket.id }}</td>
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Título</th>
-                        <th>Prioridad</th>
-                        <th>Estado</th>
-                        <th>Fecha de creación</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
+            <td>{{ ticket.titulo }}</td>
 
-                <tbody>
+            <td>
+              {% if ticket.prioridad == "alta" %}
+              <span class="badge bg-danger">Alta</span>
+              {% elif ticket.prioridad == "media" %}
+              <span class="badge bg-warning text-dark">Media</span>
+              {% else %}
+              <span class="badge bg-success">Baja</span>
+              {% endif %}
+            </td>
 
-                    {% for ticket in tickets %}
+            <td>
+              {% if ticket.estado == "abierto" %}
+              <span class="badge bg-primary">Abierto</span>
+              {% elif ticket.estado == "en_curso" %}
+              <span class="badge bg-warning text-dark">En curso</span>
+              {% else %}
+              <span class="badge bg-success">Resuelto</span>
+              {% endif %}
+            </td>
 
-                    <tr>
-                        <td class="fw-bold">#{{ ticket.id }}</td>
+            <td>{{ ticket.get("fecha_creacion", "Sin fecha") }}</td>
 
-                        <td>{{ ticket.titulo }}</td>
+            <td>
+              <a
+                href="/ticket/{{ ticket.id }}"
+                class="btn btn-sm btn-outline-primary"
+              >
+                Ver detalle
+              </a>
+            </td>
+          </tr>
 
-                        <td>
-                            {% if ticket.prioridad == "alta" %}
-                                <span class="badge bg-danger">Alta</span>
-                            {% elif ticket.prioridad == "media" %}
-                                <span class="badge bg-warning text-dark">Media</span>
-                            {% else %}
-                                <span class="badge bg-success">Baja</span>
-                            {% endif %}
-                        </td>
-
-                        <td>
-                            {% if ticket.estado == "abierto" %}
-                                <span class="badge bg-primary">Abierto</span>
-                            {% elif ticket.estado == "en_curso" %}
-                                <span class="badge bg-warning text-dark">En curso</span>
-                            {% else %}
-                                <span class="badge bg-success">Resuelto</span>
-                            {% endif %}
-                        </td>
-
-                        <td>
-                            {{ ticket.get("fecha_creacion", "Sin fecha") }}
-                        </td>
-
-                        <td>
-                            <a
-                                href="/ticket/{{ ticket.id }}"
-                                class="btn btn-sm btn-outline-primary"
-                            >
-                                Ver detalle
-                            </a>
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        {% else %}
-
-        <div class="text-center py-5">
-
-            <h5 class="text-secondary">
-                No hay tickets registrados
-            </h5>
-
-            <p class="text-muted">
-                Todavía no se crearon solicitudes de soporte.
-            </p>
-
-            <a href="/crear" class="btn btn-primary">
-                Crear primer ticket
-            </a>
-
-        </div>
-
-        {% endif %}
-
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+
+    {% else %}
+
+    <div class="text-center py-5">
+      <h5 class="text-secondary">No hay tickets registrados</h5>
+
+      <p class="text-muted">Todavía no se crearon solicitudes de soporte.</p>
+
+      <a href="/crear" class="btn btn-primary"> Crear primer ticket </a>
+    </div>
+
+    {% endif %}
+  </div>
 </div>
 
 {% endblock %}

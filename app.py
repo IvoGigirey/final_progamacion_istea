@@ -127,5 +127,30 @@ def nuevo_ticket():
     return render_template("crear_ticket.html")
 
 
+@app.errorhandler(404)
+def pagina_no_encontrada(error):
+    """Muestra una página cuando la ruta solicitada no existe."""
+    return render_template(
+        "error.html",
+        codigo=404,
+        mensaje="La página que estás buscando no existe."
+    ), 404
+
+
+@app.errorhandler(500)
+def error_interno(error):
+    """Registra y muestra los errores internos del servidor."""
+    app.logger.error(
+        "Error interno del servidor: %s",
+        error
+    )
+
+    return render_template(
+        "error.html",
+        codigo=500,
+        mensaje="Ocurrió un error interno. Intente nuevamente más tarde."
+    ), 500
+
+
 if __name__ == "__main__":
     app.run(debug=True)
