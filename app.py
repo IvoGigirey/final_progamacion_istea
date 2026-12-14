@@ -1,17 +1,17 @@
 
 """Aplicación web para gestionar tickets de soporte técnico."""
 
-from flask import Flask, render_template, request, redirect
-from src.tickets import (
-    cambiar_estado_ticket,
-    listar_tickets,
-    crear_ticket,
-    buscar_ticket_por_id,
-    modificar_ticket,
-    eliminar_ticket
-)
+from flask import Flask, redirect, render_template, request
 
 from src.reportes import obtener_estadisticas
+from src.tickets import (
+    buscar_ticket_por_id,
+    cambiar_estado_ticket,
+    crear_ticket,
+    eliminar_ticket,
+    listar_tickets,
+    modificar_ticket,
+)
 
 app = Flask(__name__)
 
@@ -25,7 +25,6 @@ def inicio():
 @app.route("/estadisticas")
 def mostrar_estadisticas():
     """Muestra las estadísticas de los tickets."""
-
     tickets = listar_tickets()
     estadisticas = obtener_estadisticas(tickets)
 
@@ -38,7 +37,6 @@ def mostrar_estadisticas():
 @app.route("/eliminar/<int:ticket_id>", methods=["POST"])
 def borrar_ticket(ticket_id):
     """Elimina un ticket del sistema."""
-
     try:
         eliminar_ticket(ticket_id)
         return redirect("/tickets")
@@ -60,7 +58,6 @@ def detalle_ticket(ticket_id):
 @app.route("/modificar/<int:ticket_id>", methods=["GET", "POST"])
 def editar_ticket(ticket_id):
     """Permite modificar los datos de un ticket."""
-
     ticket = buscar_ticket_por_id(ticket_id)
 
     if ticket is None:
@@ -93,7 +90,6 @@ def editar_ticket(ticket_id):
 @app.route("/estado/<int:ticket_id>", methods=["POST"])
 def actualizar_estado(ticket_id):
     """Actualiza el estado de un ticket."""
-
     nuevo_estado = request.form.get("estado", "")
 
     try:

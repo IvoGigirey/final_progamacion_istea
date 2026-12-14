@@ -5,6 +5,7 @@ venv/
 # Archivos temporales de Python
 __pycache__/
 *.py[cod]
+.ruff_cache/
 
 # Configuración de editores
 .vscode/

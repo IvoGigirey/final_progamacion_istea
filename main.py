@@ -1,6 +1,7 @@
 
 """Aplicación de consola para gestionar tickets de soporte técnico."""
 
+import logging
 from collections import Counter
 
 from rich.console import Console
@@ -9,14 +10,15 @@ from rich.prompt import Prompt
 from rich.table import Table
 
 from src.tickets import (
-    crear_ticket,
-    listar_tickets,
     buscar_ticket_por_id,
-    modificar_ticket,
     cambiar_estado_ticket,
-    eliminar_ticket
+    crear_ticket,
+    eliminar_ticket,
+    listar_tickets,
+    modificar_ticket,
 )
 
+logger = logging.getLogger(__name__)
 
 console = Console()
 
@@ -51,6 +53,7 @@ def pedir_id():
 
     Returns:
         int: Identificador ingresado por el usuario.
+
     """
     while True:
         try:
@@ -71,6 +74,7 @@ def pedir_prioridad():
 
     Returns:
         str: Prioridad seleccionada.
+
     """
     return Prompt.ask(
         "Seleccione la prioridad",
@@ -84,6 +88,7 @@ def pedir_estado():
 
     Returns:
         str: Estado seleccionado.
+
     """
     return Prompt.ask(
         "Seleccione el estado",
@@ -97,6 +102,7 @@ def mostrar_detalle(ticket):
 
     Args:
         ticket (dict): Información del ticket.
+
     """
     console.print(
         Panel(
@@ -329,8 +335,10 @@ def ejecutar_programa():
 
         except (OSError, ValueError) as error:
             console.print(f"\n[red]Error del sistema: {error}[/red]")
-            
+
         except Exception:
+            logger.exception("Se produjo un error inesperado.")
+
             console.print(
                 "\n[red]Se produjo un error inesperado. "
                 "Consulte el archivo de registros.[/red]"

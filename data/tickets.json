@@ -4,13 +4,13 @@
         "titulo": "No tengo internet",
         "descripcion": "no tengo conectado el cable de red",
         "prioridad": "media",
-        "estado": "abierto",
+        "estado": "en_curso",
         "fecha_creacion": "2026-12-13 20:13:50"
     },
     {
         "id": 3,
         "titulo": "No tengo internet en mi notebook",
-        "descripcion": "test",
+        "descripcion": "el cable de red esta desenchufado",
         "prioridad": "alta",
         "estado": "resuelto",
         "fecha_creacion": "2026-12-14 09:50:57"

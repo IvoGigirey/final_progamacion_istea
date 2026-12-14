@@ -9,8 +9,8 @@ def obtener_estadisticas(tickets):
 
     Returns:
         dict: Cantidades totales y por estado.
-    """
 
+    """
     total = len(tickets)
 
     abiertos = sum(

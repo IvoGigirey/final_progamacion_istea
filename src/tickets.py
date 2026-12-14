@@ -1,12 +1,12 @@
 
 """Funciones para gestionar los tickets de soporte técnico."""
 
+import logging
 from datetime import datetime
 
+logger = logging.getLogger(__name__)
+
 from src.almacenamiento import cargar_tickets, guardar_tickets
-
-import logging
-
 
 ESTADOS_VALIDOS = ["abierto", "en_curso", "resuelto"]
 PRIORIDADES_VALIDAS = ["alta", "media", "baja"]
@@ -21,6 +21,7 @@ def validar_datos(titulo, descripcion, prioridad):
 
     Raises:
         ValueError: Cuando algún dato no cumple las condiciones.
+
     """
     if not isinstance(titulo, str) or not titulo.strip():
         raise ValueError("El título debe ser un texto no vacío.")
@@ -29,7 +30,7 @@ def validar_datos(titulo, descripcion, prioridad):
         raise ValueError("La descripción debe ser un texto no vacío.")
 
     if not isinstance(prioridad, str):
-        raise ValueError("La prioridad debe ser un texto válido.")
+        raise TypeError("La prioridad debe ser un texto válido.")
 
     if prioridad.lower() not in PRIORIDADES_VALIDAS:
         raise ValueError("La prioridad seleccionada no es válida.")
@@ -43,6 +44,7 @@ def generar_id(tickets):
 
     Returns:
         int: Próximo identificador disponible.
+
     """
     if not tickets:
         return 1
@@ -60,6 +62,7 @@ def crear_ticket(titulo, descripcion, prioridad):
 
     Returns:
         dict: Ticket creado.
+
     """
     if not titulo.strip():
         raise ValueError("El título no puede estar vacío.")
@@ -86,7 +89,7 @@ def crear_ticket(titulo, descripcion, prioridad):
 
     tickets.append(nuevo_ticket)
     guardar_tickets(tickets)
-    logging.info("Se creó el ticket ID: %s", nuevo_ticket["id"])
+    logger.info("Se creó el ticket ID: %s", nuevo_ticket["id"])
 
     return nuevo_ticket
 
@@ -96,6 +99,7 @@ def listar_tickets():
 
     Returns:
         list: Lista de tickets.
+
     """
     return cargar_tickets()
 
@@ -108,6 +112,7 @@ def buscar_ticket_por_id(ticket_id):
 
     Returns:
         dict | None: Ticket encontrado o None.
+
     """
     tickets = cargar_tickets()
 
@@ -132,6 +137,7 @@ def modificar_ticket(ticket_id, titulo, descripcion, prioridad):
 
     Raises:
         ValueError: Si los datos no son válidos o no existe el ticket.
+
     """
     if not titulo.strip():
         raise ValueError("El título no puede estar vacío.")
@@ -153,7 +159,7 @@ def modificar_ticket(ticket_id, titulo, descripcion, prioridad):
             ticket["prioridad"] = prioridad
 
             guardar_tickets(tickets)
-            logging.info("Se modificó el ticket ID: %s", ticket_id)
+            logger.info("Se modificó el ticket ID: %s", ticket_id)
             return ticket
 
     raise ValueError("No se encontró el ticket solicitado.")
@@ -171,6 +177,7 @@ def cambiar_estado_ticket(ticket_id, nuevo_estado):
 
     Raises:
         ValueError: Si el estado no es válido o no existe el ticket.
+
     """
     nuevo_estado = nuevo_estado.lower()
 
@@ -183,7 +190,7 @@ def cambiar_estado_ticket(ticket_id, nuevo_estado):
         if ticket["id"] == ticket_id:
             ticket["estado"] = nuevo_estado
             guardar_tickets(tickets)
-            logging.info(
+            logger.info(
                 "Se cambió el estado del ticket ID: %s a %s",
                 ticket_id,
                 nuevo_estado
@@ -204,6 +211,7 @@ def eliminar_ticket(ticket_id):
 
     Raises:
         ValueError: Si no existe el ticket.
+
     """
     tickets = cargar_tickets()
 
@@ -212,7 +220,7 @@ def eliminar_ticket(ticket_id):
             ticket_eliminado = ticket
             tickets.remove(ticket)
             guardar_tickets(tickets)
-            logging.info("Se eliminó el ticket ID: %s", ticket_id)
+            logger.info("Se eliminó el ticket ID: %s", ticket_id)
             return ticket_eliminado
 
     raise ValueError("No se encontró el ticket solicitado.")
