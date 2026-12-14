@@ -107,7 +107,7 @@ sistema-tickets/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/IvoGigirey/final_progamacion_istea.git
 ```
 
 Ingresar al directorio del proyecto:
