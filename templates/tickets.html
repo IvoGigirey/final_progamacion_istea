@@ -32,6 +32,7 @@
             <table class="table table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
+                        <th>Acciones</th>
                         <th>ID</th>
                         <th>Título</th>
                         <th>Prioridad</th>
@@ -48,6 +49,11 @@
                         <td>{{ ticket.prioridad }}</td>
                         <td>{{ ticket.estado }}</td>
                         <td>{{ ticket.get("fecha_creacion", "Sin fecha") }}</td>
+                        <td>
+                            <a href="/ticket/{{ ticket.id }}" class="btn btn-sm btn-primary">
+                                Ver detalle
+                            </a>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>

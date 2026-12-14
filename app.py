@@ -1,16 +1,26 @@
 
 """Aplicación web para gestionar tickets de soporte técnico."""
 
-from flask import Flask, render_template
-from src.tickets import listar_tickets
+from flask import Flask, render_template, request, redirect
+from src.tickets import listar_tickets, crear_ticket, buscar_ticket_por_id, modificar_ticket, cambiar_estado_ticket, eliminar_ticket
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def inicio():
-    """Muestra la página principal del sistema."""
+    """Muestra la página principal."""
     return render_template("index.html")
+
+@app.route("/ticket/<int:ticket_id>")
+def detalle_ticket(ticket_id):
+    """Muestra los detalles de un ticket."""
+    ticket = buscar_ticket_por_id(ticket_id)
+
+    if ticket is None:
+        return "Ticket no encontrado", 404
+
+    return render_template("detalle_ticket.html", ticket=ticket)
 
 
 @app.route("/tickets")
@@ -18,6 +28,23 @@ def mostrar_tickets():
     """Muestra todos los tickets registrados."""
     tickets = listar_tickets()
     return render_template("tickets.html", tickets=tickets)
+
+
+@app.route("/crear", methods=["GET", "POST"])
+def nuevo_ticket():
+    """Muestra el formulario y registra un nuevo ticket."""
+    if request.method == "POST":
+        titulo = request.form.get("titulo", "")
+        descripcion = request.form.get("descripcion", "")
+        prioridad = request.form.get("prioridad", "")
+
+        try:
+            crear_ticket(titulo, descripcion, prioridad)
+            return redirect("/tickets")
+        except ValueError as error:
+            return render_template("crear_ticket.html", error=str(error))
+
+    return render_template("crear_ticket.html")
 
 
 if __name__ == "__main__":

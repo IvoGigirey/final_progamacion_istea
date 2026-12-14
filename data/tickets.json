@@ -6,5 +6,13 @@
         "prioridad": "alta",
         "estado": "abierto",
         "fecha_creacion": "2026-12-13 20:02:46"
+    },
+    {
+        "id": 2,
+        "titulo": "No tengo internet",
+        "descripcion": "no tengo conectado el cable de red",
+        "prioridad": "media",
+        "estado": "abierto",
+        "fecha_creacion": "2026-12-13 20:13:50"
     }
 ]
